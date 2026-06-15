@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local database and cache (regenerated automatically)
+database/*.db
+database/*.db-shm
+database/*.db-wal
+data/cache/*.json
+
+# Keep folder placeholders
+!data/cache/.gitkeep
+!database/.gitkeep
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,77 @@
+# =============================================================================
+# Stock Market Investment Assistant - Default Configuration
+# =============================================================================
+# All values here are DEFAULTS. They can be overridden from the Settings page
+# at runtime (stored in the SQLite database) without editing this file.
+#
+# IMPORTANT: This platform does NOT place trades. It only researches the
+# market and produces suggestions for you to review manually.
+# =============================================================================
+
+general:
+  app_name: "Stock Market Investment Assistant"
+  base_currency: "GBP"
+  benchmark: "^GSPC"          # S&P 500 by default, can be ^FTSE, ^IXIC etc.
+
+capital:
+  starting_capital: 10000.0
+
+risk:
+  risk_level: "medium"            # low | medium | high
+  max_risk_per_trade_pct: 1.0     # % of portfolio risked on a single trade
+  max_position_size_pct: 10.0     # % of portfolio in a single position
+  max_sector_exposure_pct: 25.0   # % of portfolio in a single sector
+  stop_loss_atr_multiple: 2.0     # stop-loss distance = ATR * multiple
+  take_profit_rr_multiple: 2.5    # take-profit distance = risk * multiple
+
+markets:
+  include_us: true
+  include_uk: true
+  include_etfs: true
+  large_caps_only: false
+  include_mid_caps: true
+  min_market_cap: 1000000000      # 1 billion
+  min_avg_volume: 200000
+  exclude_penny_stocks: true
+  penny_stock_price_threshold: 1.0
+  exclude_high_volatility: false
+  max_annualised_volatility: 0.80  # 80% annualised vol cut-off when enabled
+
+discovery:
+  max_candidates_per_run: 60
+  cache_ttl_hours: 24
+  sources:
+    sp500: true
+    nasdaq100: true
+    ftse100: true
+    ftse250: false
+    popular_etfs: true
+    watchlist: true
+
+scoring:
+  weights:
+    valuation: 0.15
+    growth: 0.15
+    profitability: 0.15
+    balance_sheet: 0.10
+    momentum: 0.20
+    risk: 0.10
+    market_condition: 0.10
+    sentiment: 0.05
+  thresholds:
+    strong_candidate: 80
+    possible_candidate: 65
+    watch_only: 50
+
+backtest:
+  initial_capital: 10000.0
+  fee_pct: 0.001        # 0.1% per trade
+  slippage_pct: 0.0005  # 0.05% per trade
+
+paper_trading:
+  starting_capital: 10000.0
+
+rebalance:
+  frequency: "monthly"   # monthly | quarterly | manual
+
+watchlist: []
